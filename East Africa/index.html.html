@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doğu Afrika — Keşif Rehberi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --savanna: #C8873A; --earth: #8B4513; --sand: #E8C89A; --bark: #3D2B1F;
+    --leaf: #4A7C59; --cream: #FAF3E8; --gold: #D4A843;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bark); color: var(--cream); font-family: 'Barlow', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  .hero { min-height: 100vh; background: radial-gradient(ellipse at 20% 50%, rgba(200,135,58,0.25) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(74,124,89,0.2) 0%, transparent 50%), linear-gradient(160deg, #1A0F0A 0%, #2D1A10 40%, #1E2E1A 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative; overflow: hidden; }
+  .hero-pattern { position: absolute; inset: 0; opacity: 0.04; pointer-events: none; background-image: repeating-linear-gradient(45deg, var(--savanna) 0px, var(--savanna) 1px, transparent 1px, transparent 40px); }
+  .hero-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--savanna); background: rgba(200,135,58,0.12); border: 1px solid rgba(200,135,58,0.3); padding: 0.4rem 1.2rem; border-radius: 2px; margin-bottom: 2rem; animation: fadeUp 0.8s ease both; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem,9vw,7rem); font-weight: 900; line-height: 0.9; animation: fadeUp 0.8s 0.15s ease both; }
+  .hero h1 em { font-style: italic; color: var(--savanna); display: block; }
+  .hero-sub { max-width: 520px; margin: 2rem auto 0; font-size: 1rem; line-height: 1.7; color: rgba(250,243,232,0.65); animation: fadeUp 0.8s 0.3s ease both; }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 3.5rem; animation: fadeUp 0.8s 0.45s ease both; }
+  .hero-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); }
+  .hero-stat span { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,243,232,0.5); }
+  .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,243,232,0.35); }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--savanna), transparent); animation: pulse 2s ease-in-out infinite; }
+
+  .nav-strip { position: sticky; top: 0; z-index: 100; background: rgba(29,18,12,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(200,135,58,0.2); padding: 0 1.5rem; overflow-x: auto; scrollbar-width: none; }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-inner { display: flex; min-width: max-content; }
+  .nav-btn { padding: 1rem 1.1rem; background: none; border: none; color: rgba(250,243,232,0.45); font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: color 0.2s, border-color 0.2s; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .nav-btn:hover, .nav-btn.active { color: var(--savanna); border-bottom-color: var(--savanna); }
+
+  .cs { padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; border-bottom: 1px solid rgba(200,135,58,0.1); }
+  .ch { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem; margin-bottom: 3rem; }
+  .cn { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: rgba(200,135,58,0.12); line-height: 1; min-width: 4rem; text-align: right; }
+  .ct h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem,5vw,3.5rem); font-weight: 700; line-height: 1; }
+  .ct .sub { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--savanna); margin-top: 0.3rem; }
+  .cf { font-size: 3.5rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4)); }
+  .div { height: 1px; background: linear-gradient(to right, var(--savanna), rgba(200,135,58,0.1), transparent); margin-bottom: 2.5rem; }
+
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .tb { padding: 0.5rem 1.2rem; border-radius: 2px; border: 1px solid rgba(200,135,58,0.25); background: transparent; color: rgba(250,243,232,0.55); font-family: 'Barlow', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+  .tb.active, .tb:hover { background: var(--savanna); border-color: var(--savanna); color: var(--bark); font-weight: 600; }
+  .tc { display: none; }
+  .tc.active { display: block; }
+
+  .ig { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1px; background: rgba(200,135,58,0.12); border: 1px solid rgba(200,135,58,0.12); margin-bottom: 2rem; }
+  .ic { background: rgba(29,18,12,0.6); padding: 1.2rem 1.5rem; transition: background 0.2s; }
+  .ic:hover { background: rgba(200,135,58,0.07); }
+  .ic .lbl { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--savanna); margin-bottom: 0.4rem; font-weight: 500; }
+  .ic .val { font-size: 0.95rem; color: var(--cream); line-height: 1.4; }
+  .ic .val b { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); font-weight: 700; }
+
+  .prose { font-size: 0.92rem; line-height: 1.85; color: rgba(250,243,232,0.72); max-width: 720px; }
+  .prose p { margin-bottom: 1rem; }
+
+  .hb { background: rgba(200,135,58,0.08); border-left: 3px solid var(--savanna); padding: 1.2rem 1.5rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+  .hb .ht { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--savanna); margin-bottom: 0.6rem; }
+  .hb p { font-size: 0.88rem; line-height: 1.7; color: rgba(250,243,232,0.75); }
+
+  .bars { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
+  .bar-row { display: flex; flex-direction: column; gap: 0.4rem; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(250,243,232,0.6); }
+  .bar-lbl b { color: var(--cream); }
+  .bar-track { height: 5px; background: rgba(200,135,58,0.15); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(to right, var(--savanna), var(--gold)); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .tag { font-size: 0.72rem; padding: 0.3rem 0.8rem; border: 1px solid rgba(200,135,58,0.3); border-radius: 2px; color: var(--sand); letter-spacing: 0.08em; }
+  .tag.g { border-color: rgba(74,124,89,0.4); color: #8FC9A2; }
+
+  footer { text-align: center; padding: 3rem 1.5rem; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(200,135,58,0.15); }
+  footer p { font-size: 0.72rem; letter-spacing: 0.15em; color: rgba(250,243,232,0.3); text-transform: uppercase; }
+
+  /* Language toggle */
+  .lang-toggle { position: fixed; top: 1rem; right: 1rem; z-index: 200; display: flex; border: 1px solid rgba(200,135,58,0.4); border-radius: 3px; overflow: hidden; }
+  .lang-btn { padding: 0.35rem 0.75rem; background: rgba(29,18,12,0.9); border: none; color: rgba(250,243,232,0.5); font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.12em; cursor: pointer; transition: all 0.2s; }
+  .lang-btn.active { background: var(--savanna); color: var(--bark); font-weight: 700; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes pulse { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+  @media(max-width:600px){ .ch{grid-template-columns:1fr auto;} .cn{display:none;} .hero-stats{gap:2rem;} }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('tr')">TR</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-tag">Ticaret &amp; Keşif Rehberi</div>
+  <h1>Doğu<em>Afrika</em></h1>
+  <p class="hero-sub">10 ülke, kıtanın en dinamik ekonomileri ve Türkiye ile büyüyen ticaret köprüsü. Her ülkenin genel profili, ticari potansiyeli ve Türkiye ile ilişkisi.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>10</strong><span>Ülke</span></div>
+    <div class="hero-stat"><strong>+400M</strong><span>Nüfus</span></div>
+    <div class="hero-stat"><strong>$7Mrd+</strong><span>TR İhracat</span></div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Kaydır</div>
+</section>
+
+<nav class="nav-strip">
+  <div class="nav-inner">
+    <button class="nav-btn" onclick="goTo('et')">🇪🇹 Etiyopya</button>
+    <button class="nav-btn" onclick="goTo('ke')">🇰🇪 Kenya</button>
+    <button class="nav-btn" onclick="goTo('tz')">🇹🇿 Tanzanya</button>
+    <button class="nav-btn" onclick="goTo('ug')">🇺🇬 Uganda</button>
+    <button class="nav-btn" onclick="goTo('rw')">🇷🇼 Ruanda</button>
+    <button class="nav-btn" onclick="goTo('so')">🇸🇴 Somali</button>
+    <button class="nav-btn" onclick="goTo('dj')">🇩🇯 Cibuti</button>
+    <button class="nav-btn" onclick="goTo('er')">🇪🇷 Eritre</button>
+    <button class="nav-btn" onclick="goTo('mg')">🇲🇬 Madagaskar</button>
+    <button class="nav-btn" onclick="goTo('mz')">🇲🇿 Mozambik</button>
+  </div>
+</nav>
+
+<!-- ETİYOPYA -->
+<section class="cs" id="et">
+  <div class="ch"><div class="cn">01</div><div class="ct"><h2>Etiyopya</h2><div class="sub">Federal Democratic Republic of Ethiopia</div></div><div class="cf">🇪🇹</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'et1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'et2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'et3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="et1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Addis Ababa</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~126 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">1.104.300 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Birr (ETB)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$164 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">Amharca</div></div>
+      <div class="ic"><div class="lbl">Yönetim</div><div class="val">Federal Cumhuriyet</div></div>
+      <div class="ic"><div class="lbl">Afrika Birliği</div><div class="val">Merkezi Addis Ababa'da</div></div>
+    </div>
+    <div class="prose"><p>Afrika'nın en kalabalık ikinci ülkesi olan Etiyopya, son on yılda %9–10 büyüme oranıyla kıtanın en hızlı büyüyen ekonomilerinden biri. Addis Ababa, Afrika Birliği'ne ev sahipliği yaparak kıtanın diplomatik başkenti konumunda.</p><p>Önemli bir kahve, tekstil ve çiçek ihracatçısı. Hawassa gibi özel sanayi bölgeleri yabancı yatırımlara açık, genç nüfusuyla büyük iç pazar sunuyor.</p></div>
+    <div class="tags"><span class="tag">Kara ülkesi</span><span class="tag">Kahve ihracatçısı</span><span class="tag">Afrika Birliği merkezi</span><span class="tag">Tekstil sanayi</span></div>
+  </div>
+  <div id="et2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Kahve, çiçek, khat, altın, deri</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Petrol, makine, gıda, tekstil</div></div>
+      <div class="ic"><div class="lbl">Önemli Sektörler</div><div class="val">Tarım, tekstil, inşaat, imalat</div></div>
+      <div class="ic"><div class="lbl">Liman Erişimi</div><div class="val">Cibuti üzerinden transit</div></div>
+    </div>
+    <div class="hb"><div class="ht">Yatırım Fırsatları</div><p>Hawassa Sanayi Parkı gibi özel bölgeler yabancı yatırımlara açık. Tekstil, deri işleme ve tarımda büyük potansiyel. Düşük işgücü maliyeti ve genç nüfus avantaj sağlıyor.</p></div>
+    <div class="tags"><span class="tag g">Tarım potansiyeli</span><span class="tag g">Tekstil merkezi</span><span class="tag g">Genç nüfus</span></div>
+  </div>
+  <div id="et3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Etiyopya</div><div class="val"><b>~$650M</b></div></div>
+      <div class="ic"><div class="lbl">Etiyopya → TR</div><div class="val"><b>~$80M</b></div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Addis Ababa'da mevcut</div></div>
+      <div class="ic"><div class="lbl">İkili Anlaşma</div><div class="val">Yatırım Koruma Anlaşması</div></div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-lbl"><span>Demir-çelik &amp; inşaat malzemeleri</span><b>%28</b></div><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Makine &amp; ekipman</span><b>%22</b></div><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Tekstil &amp; hazır giyim</span><b>%18</b></div><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Kimyasallar &amp; plastik</span><b>%15</b></div><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div></div>
+    </div>
+    <div class="hb"><div class="ht">Türkiye'nin Rolü</div><p>Türk müteahhitler Etiyopya'da büyük altyapı projeleri yürütüyor. DEİK ve TİM kanalıyla ticaret heyetleri düzenlenmekte. THY Addis Ababa'ya direkt sefer yapıyor.</p></div>
+  </div>
+</section>
+
+<!-- KENYA -->
+<section class="cs" id="ke">
+  <div class="ch"><div class="cn">02</div><div class="ct"><h2>Kenya</h2><div class="sub">Republic of Kenya</div></div><div class="cf">🇰🇪</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'ke1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'ke2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'ke3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="ke1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Nairobi</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~57 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">582.650 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Kenya Şilini (KES)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$110 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">İngilizce, Svahili</div></div>
+      <div class="ic"><div class="lbl">Sahil</div><div class="val">536 km (Hint Okyanusu)</div></div>
+      <div class="ic"><div class="lbl">Özellik</div><div class="val">Silicon Savannah</div></div>
+    </div>
+    <div class="prose"><p>Doğu Afrika'nın en büyük ekonomilerinden Kenya, kıtanın teknoloji merkezi "Silicon Savannah" olarak öne çıkıyor. M-Pesa ile mobil ödeme devrimini başlatan Kenya dijital dönüşümde öncü rol üstleniyor.</p><p>Mombasa Limanı Uganda, Ruanda, Güney Sudan ve Kongo için transit kapı işlevi görüyor. Çay ihracatı ve turizm ekonominin temel direkleri.</p></div>
+    <div class="tags"><span class="tag">Silicon Savannah</span><span class="tag">Çay ihracatçısı</span><span class="tag">Turizm merkezi</span><span class="tag">Fintech öncüsü</span></div>
+  </div>
+  <div id="ke2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Çay, kahve, çiçek, sebze</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Petrol, makine, demir-çelik</div></div>
+      <div class="ic"><div class="lbl">Ana Liman</div><div class="val">Mombasa</div></div>
+      <div class="ic"><div class="lbl">Ticaret Bloku</div><div class="val">EAC &amp; AfCFTA üyesi</div></div>
+    </div>
+    <div class="hb"><div class="ht">Stratejik Avantaj</div><p>Mombasa Limanı Doğu Afrika'nın ana deniz kapısı. Kenya üzerinden tüm Doğu Afrika pazarına tek noktadan erişim mümkün. Teknoloji ekosistemi yabancı yatırımcıları çekiyor.</p></div>
+    <div class="tags"><span class="tag g">Bölgesel lojistik merkez</span><span class="tag g">Teknoloji ekosistemi</span><span class="tag g">EAC erişimi</span></div>
+  </div>
+  <div id="ke3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Kenya</div><div class="val"><b>~$400M</b></div></div>
+      <div class="ic"><div class="lbl">Kenya → TR</div><div class="val"><b>~$35M</b></div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Nairobi'de mevcut</div></div>
+      <div class="ic"><div class="lbl">Kenya'dan TR'ye</div><div class="val">Çay, kahve, çiçek</div></div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-lbl"><span>Makine &amp; ekipman</span><b>%30</b></div><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Demir-çelik ürünleri</span><b>%25</b></div><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Plastik &amp; kauçuk</span><b>%15</b></div><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div></div>
+    </div>
+    <div class="hb"><div class="ht">Gelişen İlişkiler</div><p>THY Nairobi direkt seferleriyle ticari bağlantı güçleniyor. Kenya'da Türk inşaat ve enerji şirketleri faaliyet gösteriyor. Tercihli ticaret anlaşması müzakereleri gündemde.</p></div>
+  </div>
+</section>
+
+<!-- TANZANYA -->
+<section class="cs" id="tz">
+  <div class="ch"><div class="cn">03</div><div class="ct"><h2>Tanzanya</h2><div class="sub">United Republic of Tanzania</div></div><div class="cf">🇹🇿</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'tz1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'tz2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'tz3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="tz1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Dodoma / Dar es Salaam</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~65 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">945.087 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Tanzanya Şilini (TZS)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$84 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">Svahili, İngilizce</div></div>
+      <div class="ic"><div class="lbl">Önemli Ada</div><div class="val">Zanzibar</div></div>
+      <div class="ic"><div class="lbl">Sınır Komşusu</div><div class="val">8 ülke</div></div>
+    </div>
+    <div class="prose"><p>Kilimanjaro, Serengeti ve egzotik Zanzibar adası ile dünyanın önde gelen turizm destinasyonlarından biri. Altın, doğal gaz ve elmas rezervleri, 8 ülkeyle sınır komşuluğu Tanzanya'yı bölgesel ticaret için kritik konuma taşıyor.</p></div>
+    <div class="tags"><span class="tag">Altın ihracatçısı</span><span class="tag">Zanzibar turizmi</span><span class="tag">Doğal gaz rezervleri</span><span class="tag">EAC üyesi</span></div>
+  </div>
+  <div id="tz2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Altın, tütün, kahve, çay, elmas</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Makine, petrol, araç, kimya</div></div>
+      <div class="ic"><div class="lbl">Ana Liman</div><div class="val">Dar es Salaam</div></div>
+      <div class="ic"><div class="lbl">Doğal Gaz</div><div class="val">57 trilyon fit küp rezerv</div></div>
+    </div>
+    <div class="hb"><div class="ht">Altyapı Yatırımları</div><p>LNG tesisi ve demiryolu projeleri devam ediyor. Turizm ve tarım sanayii yabancı yatırımlara açık. Zanzibar'da özel ekonomik bölge oluşturuluyor.</p></div>
+    <div class="tags"><span class="tag g">LNG potansiyeli</span><span class="tag g">Maden sektörü</span><span class="tag g">Zanzibar turizmi</span></div>
+  </div>
+  <div id="tz3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Tanzanya</div><div class="val"><b>~$300M</b></div></div>
+      <div class="ic"><div class="lbl">Tanzanya → TR</div><div class="val"><b>~$25M</b></div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Dar es Salaam'da mevcut</div></div>
+      <div class="ic"><div class="lbl">TR Ürünleri</div><div class="val">İnşaat, tekstil, makine</div></div>
+    </div>
+    <div class="hb"><div class="ht">Fırsatlar</div><p>Zanzibar'daki Türk otel yatırımları artmakta. TİKA projelerle kalkınma işbirliği güçleniyor. İnşaat sektöründe Türk müteahhitlerin payı genişliyor.</p></div>
+  </div>
+</section>
+
+<!-- UGANDA -->
+<section class="cs" id="ug">
+  <div class="ch"><div class="cn">04</div><div class="ct"><h2>Uganda</h2><div class="sub">Republic of Uganda</div></div><div class="cf">🇺🇬</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'ug1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'ug2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'ug3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="ug1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Kampala</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~48 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">241.550 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Uganda Şilini (UGX)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$49 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">İngilizce, Svahili</div></div>
+      <div class="ic"><div class="lbl">Göl</div><div class="val">Victoria Gölü kıyısı</div></div>
+      <div class="ic"><div class="lbl">Petrol</div><div class="val">6 milyar varil rezerv</div></div>
+    </div>
+    <div class="prose"><p>"Afrika'nın İncisi" lakaplı Uganda, Victoria Gölü kıyısı ve goril safariyle öne çıkıyor. Son yıllarda keşfedilen petrol rezervleri ve EACOP boru hattı projesiyle ekonomik dönüşüm hızlanıyor.</p></div>
+    <div class="tags"><span class="tag">Petrol keşfi</span><span class="tag">EAC üyesi</span><span class="tag">Tarım ekonomisi</span><span class="tag">Victoria Gölü</span></div>
+  </div>
+  <div id="ug2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Kahve, çay, balık, çiçek, tütün</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Petrol ürünleri, makine, tahıl</div></div>
+      <div class="ic"><div class="lbl">EACOP</div><div class="val">Uganda-Tanzanya boru hattı</div></div>
+      <div class="ic"><div class="lbl">Tarım</div><div class="val">GSYİH'nin %24'ü</div></div>
+    </div>
+    <div class="hb"><div class="ht">Petrol &amp; Altyapı</div><p>Uganda-Tanzanya Petrol Boru Hattı devreye girdikçe Uganda önemli bir petrol ihracatçısına dönüşecek. Altyapı inşaatında büyük yatırım fırsatları mevcut.</p></div>
+  </div>
+  <div id="ug3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Uganda</div><div class="val"><b>~$120M</b></div></div>
+      <div class="ic"><div class="lbl">Uganda → TR</div><div class="val"><b>~$15M</b></div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Kampala'da mevcut</div></div>
+      <div class="ic"><div class="lbl">TR Ürünleri</div><div class="val">Makine, tekstil, inşaat malz.</div></div>
+    </div>
+    <div class="hb"><div class="ht">Türkiye – Uganda</div><p>Türk firmalar petrol altyapı projelerine ilgi gösteriyor. Tarımsal işleme ve gıda sektörü ortak yatırım alanı olarak öne çıkıyor.</p></div>
+  </div>
+</section>
+
+<!-- RUANDA -->
+<section class="cs" id="rw">
+  <div class="ch"><div class="cn">05</div><div class="ct"><h2>Ruanda</h2><div class="sub">Republic of Rwanda</div></div><div class="cf">🇷🇼</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'rw1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'rw2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'rw3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="rw1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Kigali</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~14 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">26.338 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Ruanda Frangı (RWF)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$14 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">Kinyarwanda, İng., Fr., Sv.</div></div>
+      <div class="ic"><div class="lbl">İş Ortamı</div><div class="val">Afrika'da 2. (Dünya Bankası)</div></div>
+      <div class="ic"><div class="lbl">Lakap</div><div class="val">Afrika'nın Singapuru</div></div>
+    </div>
+    <div class="prose"><p>1994 soykırımının yıkımından olağanüstü bir dönüşüm yaratan Ruanda, Dünya Bankası iş yapma kolaylığı endeksinde Afrika'da ikinci sırada. Kigali kıtanın en temiz ve güvenli şehirleri arasında.</p></div>
+    <div class="tags"><span class="tag">Afrika Singapuru</span><span class="tag">Teknoloji odağı</span><span class="tag">Gorilla turizmi</span><span class="tag">Yüksek yönetim kalitesi</span></div>
+  </div>
+  <div id="rw2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Altın, kalay, voltan, kahve, çay</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Petrol ürünleri, makine, çimento</div></div>
+      <div class="ic"><div class="lbl">Vizyon</div><div class="val">Vision 2050 – Orta Gelir</div></div>
+      <div class="ic"><div class="lbl">Drone Teslimat</div><div class="val">Afrika'da ilk</div></div>
+    </div>
+    <div class="hb"><div class="ht">Kigali İnovasyon Şehri</div><p>Teknoloji girişimlerine merkez olmayı hedefleyen Kigali'de yatırım ortamı kıtanın en rekabetçisi. Düşük korupsiyon ve şeffaf mevzuatla öne çıkıyor.</p></div>
+    <div class="tags"><span class="tag g">İnovasyon merkezi</span><span class="tag g">Şeffaf mevzuat</span><span class="tag g">Düşük korupsiyon</span></div>
+  </div>
+  <div id="rw3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Ruanda</div><div class="val"><b>~$45M</b></div></div>
+      <div class="ic"><div class="lbl">Ruanda → TR</div><div class="val"><b>~$8M</b></div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Kigali'de mevcut</div></div>
+      <div class="ic"><div class="lbl">TR Ürünleri</div><div class="val">İnşaat, tekstil, plastik</div></div>
+    </div>
+    <div class="hb"><div class="ht">Potansiyel</div><p>Yüksek yönetim standartları Türk yatırımcılar için güvenli ortam sunuyor. İnşaat ve teknoloji alanlarında işbirliği potansiyeli yüksek. TİKA kalkınma desteği devam ediyor.</p></div>
+  </div>
+</section>
+
+<!-- SOMALİ -->
+<section class="cs" id="so">
+  <div class="ch"><div class="cn">06</div><div class="ct"><h2>Somali</h2><div class="sub">Federal Republic of Somalia</div></div><div class="cf">🇸🇴</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'so1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'so2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'so3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="so1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Mogadişu</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~18 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">637.657 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Somali Şilini (SOS)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$8 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">Somali, Arapça</div></div>
+      <div class="ic"><div class="lbl">Kıyı</div><div class="val">3.025 km (Afrika'nın en uzunu)</div></div>
+      <div class="ic"><div class="lbl">Diaspora Havalesi</div><div class="val">GSYİH'nin ~%23'ü</div></div>
+    </div>
+    <div class="prose"><p>Afrika'nın en uzun sahil şeridine sahip Somali, iç çatışmalardan sonra istikrar yolunda adımlar atıyor. Türkiye bu süreçte Somali'nin en yakın ortaklarından biri konumunda.</p></div>
+    <div class="tags"><span class="tag">En uzun Afrika sahili</span><span class="tag">Yeniden yapılanma</span><span class="tag">Hayvancılık</span></div>
+  </div>
+  <div id="so2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Canlı hayvan, susam, kömür</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Şeker, gıda, makine, tekstil</div></div>
+      <div class="ic"><div class="lbl">Potansiyel</div><div class="val">Balıkçılık, petrol, altyapı</div></div>
+      <div class="ic"><div class="lbl">Reform Süreci</div><div class="val">IMF &amp; Dünya Bankası destekli</div></div>
+    </div>
+    <div class="hb"><div class="ht">Yeniden İnşa Süreci</div><p>Mogadişu limanı modernizasyonuyla ticaret potansiyeli artıyor. Balıkçılık ve hayvancılık alanlarında büyük yapılanma fırsatları mevcut.</p></div>
+  </div>
+  <div id="so3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Somali</div><div class="val"><b>~$200M</b></div></div>
+      <div class="ic"><div class="lbl">TURKSOM Üssü</div><div class="val">Askeri eğitim merkezi</div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Mogadişu'da mevcut</div></div>
+      <div class="ic"><div class="lbl">TİKA Projeleri</div><div class="val">Yüzlerce proje tamamlandı</div></div>
+    </div>
+    <div class="hb"><div class="ht">Türkiye'nin Özel Rolü</div><p>Türkiye Somali ile en kapsamlı ikili ilişkiye sahip ülkelerden biri. Hastane, okul, altyapı ve askeri eğitim alanlarında güçlü varlık. THY Mogadişu'ya direkt uçuş yapan az sayıdaki havayolundan biri.</p></div>
+    <div class="tags"><span class="tag g">Özel ilişki</span><span class="tag g">TİKA kalkınma desteği</span><span class="tag g">Askeri işbirliği</span></div>
+  </div>
+</section>
+
+<!-- CİBUTİ -->
+<section class="cs" id="dj">
+  <div class="ch"><div class="cn">07</div><div class="ct"><h2>Cibuti</h2><div class="sub">Republic of Djibouti</div></div><div class="cf">🇩🇯</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'dj1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'dj2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'dj3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="dj1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Cibuti Şehri</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~1.1 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">23.200 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Cibuti Frangı (DJF)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$4 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">Fransızca, Arapça</div></div>
+      <div class="ic"><div class="lbl">Konum</div><div class="val">Bab el-Mandeb Boğazı</div></div>
+      <div class="ic"><div class="lbl">Askeri Üsler</div><div class="val">ABD, Fransa, Çin, Japonya</div></div>
+    </div>
+    <div class="prose"><p>Bab el-Mandeb Boğazı'nın kapısında konumlanan Cibuti, küçük ama jeopolitik önemi çok büyük bir ülke. Etiyopya'nın kara ülkesi olması nedeniyle Cibuti limanı Etiyopya'nın ana deniz kapısı.</p></div>
+    <div class="tags"><span class="tag">Bab el-Mandeb</span><span class="tag">Transit lojistik</span><span class="tag">Çok uluslu askeri varlık</span></div>
+  </div>
+  <div id="dj2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca Gelir</div><div class="val">Liman hizmetleri, üs kiraları</div></div>
+      <div class="ic"><div class="lbl">Ana Liman</div><div class="val">Doraleh Konteyner Limanı</div></div>
+      <div class="ic"><div class="lbl">Etiyopya Trafiği</div><div class="val">Liman gelirinin ~%70'i</div></div>
+      <div class="ic"><div class="lbl">Serbest Bölge</div><div class="val">DIFTZ – Çin destekli</div></div>
+    </div>
+    <div class="hb"><div class="ht">Lojistik Merkez</div><p>Orta Doğu-Afrika ticaretinde kilit transit nokta. Yıllık 30+ milyon ton yük kapasitesi. Türk firmalar için Doğu Afrika'ya açılan kapı.</p></div>
+  </div>
+  <div id="dj3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Cibuti</div><div class="val"><b>~$30M</b></div></div>
+      <div class="ic"><div class="lbl">Türk Firmalar</div><div class="val">Liman ve lojistik sektörü</div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Cibuti Şehri'nde mevcut</div></div>
+      <div class="ic"><div class="lbl">Potansiyel</div><div class="val">Lojistik, inşaat, hizmetler</div></div>
+    </div>
+    <div class="hb"><div class="ht">Stratejik Önemi</div><p>Türk firmalar için hem pazar hem Doğu Afrika transit kapısı. Liman altyapısı ve serbest bölgede yatırım fırsatları mevcut. THY'nin bölgedeki güçlü varlığı ticaret ilişkilerini destekliyor.</p></div>
+  </div>
+</section>
+
+<!-- ERİTRE -->
+<section class="cs" id="er">
+  <div class="ch"><div class="cn">08</div><div class="ct"><h2>Eritre</h2><div class="sub">State of Eritrea</div></div><div class="cf">🇪🇷</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'er1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'er2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'er3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="er1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Asmara</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~3.5 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">117.600 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Nakfa (ERN)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$2 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">Tigrinya, Arapça, İngilizce</div></div>
+      <div class="ic"><div class="lbl">Kıyı</div><div class="val">2.234 km (Kızıldeniz)</div></div>
+      <div class="ic"><div class="lbl">UNESCO Mirası</div><div class="val">Asmara – Art Deco şehri</div></div>
+    </div>
+    <div class="prose"><p>1993'te bağımsızlığını kazanan Eritre, Kızıldeniz kıyısında stratejik konumuyla öne çıkıyor. Başkent Asmara'nın İtalyan döneminden kalan Art Deco mimarisi UNESCO listesinde. Etiyopya ile barış süreci diplomatik yelpazeyi genişletti.</p></div>
+    <div class="tags"><span class="tag">Kızıldeniz kıyısı</span><span class="tag">Art Deco mirası</span><span class="tag">Maden potansiyeli</span></div>
+  </div>
+  <div id="er2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Altın, çinko, bakır, deniz ürünleri</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Gıda, tüketim malları, makine</div></div>
+      <div class="ic"><div class="lbl">Engeller</div><div class="val">Siyasi izolasyon, altyapı eksikliği</div></div>
+      <div class="ic"><div class="lbl">Potansiyel</div><div class="val">Maden, turizm, balıkçılık</div></div>
+    </div>
+    <div class="hb"><div class="ht">Uzun Vadeli Potansiyel</div><p>Etiyopya ile barış ve olası ekonomik açılım Eritre'yi yeniden Kızıldeniz ticaretinin odağına taşıyabilir. Keşfedilmemiş maden rezervleri ve el değmemiş kıyı turizmi büyük fırsat barındırıyor.</p></div>
+  </div>
+  <div id="er3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Eritre</div><div class="val"><b>~$10M</b></div></div>
+      <div class="ic"><div class="lbl">İlişki Düzeyi</div><div class="val">Sınırlı, gelişme aşamasında</div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Asmara'da mevcut</div></div>
+      <div class="ic"><div class="lbl">Potansiyel</div><div class="val">Açılım sonrası artış beklentisi</div></div>
+    </div>
+    <div class="hb"><div class="ht">Gelecek Perspektifi</div><p>Eritre'nin uluslararası arenaya dönüşüyle Türkiye ilişkileri derinleşebilir. İnşaat ve altyapı projeleri öncelikli alan. TİKA ile kalkınma işbirliği başlatılabilir.</p></div>
+  </div>
+</section>
+
+<!-- MADAGASKAR -->
+<section class="cs" id="mg">
+  <div class="ch"><div class="cn">09</div><div class="ct"><h2>Madagaskar</h2><div class="sub">Republic of Madagascar</div></div><div class="cf">🇲🇬</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'mg1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'mg2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'mg3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="mg1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Antananarivo</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~29 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">587.041 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Ariary (MGA)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$14 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">Malagasy, Fransızca</div></div>
+      <div class="ic"><div class="lbl">Konum</div><div class="val">Dünyanın 4. büyük adası</div></div>
+      <div class="ic"><div class="lbl">Biyoçeşitlilik</div><div class="val">Türlerin %90'ı endemik</div></div>
+    </div>
+    <div class="prose"><p>Eşsiz biyoçeşitliliğiyle dünyanın en önemli ekoturizm destinasyonlarından biri. Vanilya dünya üretiminin büyük bölümünü karşılıyor. Nikel, kobalt ve safir rezervleri ülkeyi kritik mineral tedarikçisi yapıyor.</p></div>
+    <div class="tags"><span class="tag">Vanilya merkezi</span><span class="tag">Ekoturizm</span><span class="tag">Endemik fauna</span><span class="tag">Kobalt &amp; nikel</span></div>
+  </div>
+  <div id="mg2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Vanilya, karides, nikel, grafit</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Petrol ürünleri, makine, tahıl</div></div>
+      <div class="ic"><div class="lbl">Vanilya Payı</div><div class="val">Dünya üretiminin ~%80'i</div></div>
+      <div class="ic"><div class="lbl">Tekstil</div><div class="val">AGOA kapsamında ABD'ye ihracat</div></div>
+    </div>
+    <div class="hb"><div class="ht">Kritik Mineraller</div><p>Elektrikli araç sektörünün kilit hammaddesi kobalt ve nikel rezervleri Madagaskar'ı küresel tedarik zincirinde önemli hale getiriyor.</p></div>
+    <div class="tags"><span class="tag g">Kritik mineral</span><span class="tag g">Tekstil ihracatı</span><span class="tag g">Ekoturizm geliri</span></div>
+  </div>
+  <div id="mg3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Madagaskar</div><div class="val"><b>~$25M</b></div></div>
+      <div class="ic"><div class="lbl">Madagaskar → TR</div><div class="val"><b>~$12M</b></div></div>
+      <div class="ic"><div class="lbl">TR Ürünleri</div><div class="val">Makine, tekstil, inşaat malz.</div></div>
+      <div class="ic"><div class="lbl">Potansiyel</div><div class="val">Vanilya alımı, tekstil ortaklığı</div></div>
+    </div>
+    <div class="hb"><div class="ht">Gelişme Alanları</div><p>İki ülke arasındaki ticaret henüz potansiyelinin altında. Vanilya alımları ve tekstil sektöründe ortaklık fırsatları mevcut. Afrika-Türkiye Zirvesi kanalıyla ilişkiler geliştirilmekte.</p></div>
+  </div>
+</section>
+
+<!-- MOZAMBİK -->
+<section class="cs" id="mz">
+  <div class="ch"><div class="cn">10</div><div class="ct"><h2>Mozambik</h2><div class="sub">Republic of Mozambique</div></div><div class="cf">🇲🇿</div></div>
+  <div class="div"></div>
+  <div class="tabs">
+    <button class="tb active" onclick="T(this,'mz1')">Genel Bilgi</button>
+    <button class="tb" onclick="T(this,'mz2')">Ticari Bilgi</button>
+    <button class="tb" onclick="T(this,'mz3')">Türkiye ile Ticaret</button>
+  </div>
+  <div id="mz1" class="tc active">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başkent</div><div class="val">Maputo</div></div>
+      <div class="ic"><div class="lbl">Nüfus</div><div class="val"><b>~33 M</b></div></div>
+      <div class="ic"><div class="lbl">Yüzölçümü</div><div class="val">801.590 km²</div></div>
+      <div class="ic"><div class="lbl">Para Birimi</div><div class="val">Metical (MZN)</div></div>
+      <div class="ic"><div class="lbl">GSYİH</div><div class="val"><b>~$18 Mrd</b></div></div>
+      <div class="ic"><div class="lbl">Resmi Dil</div><div class="val">Portekizce</div></div>
+      <div class="ic"><div class="lbl">Kıyı</div><div class="val">2.470 km (Hint Okyanusu)</div></div>
+      <div class="ic"><div class="lbl">Doğal Gaz</div><div class="val">~180 trilyon fit küp rezerv</div></div>
+    </div>
+    <div class="prose"><p>Hint Okyanusu kıyısında uzanan Mozambik, dünyanın en büyük doğal gaz keşiflerinden birine ev sahipliği yapıyor. Rovuma Havzası rezervleri ülkeyi kıtanın enerji merkezine dönüştürecek. SADC bağlantısıyla güney Afrika pazarına erişim sunuyor.</p></div>
+    <div class="tags"><span class="tag">Doğal gaz devi</span><span class="tag">Hint Okyanusu kıyısı</span><span class="tag">SADC üyesi</span><span class="tag">LNG projeleri</span></div>
+  </div>
+  <div id="mz2" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">Başlıca İhracat</div><div class="val">Alüminyum, kömür, doğal gaz, tütün</div></div>
+      <div class="ic"><div class="lbl">Başlıca İthalat</div><div class="val">Makine, araç, yakıt, gıda</div></div>
+      <div class="ic"><div class="lbl">LNG Rezervi</div><div class="val">~180 trilyon fit küp</div></div>
+      <div class="ic"><div class="lbl">Alüminyum</div><div class="val">Mozal tesisi – Afrika'nın büyükleri</div></div>
+    </div>
+    <div class="hb"><div class="ht">Enerji Dönüşümü</div><p>TotalEnergies, ENI ve Exxon Mobil liderliğindeki LNG projeleri hayata geçtikçe Mozambik Afrika'nın en büyük doğal gaz ihracatçılarından biri olacak.</p></div>
+    <div class="tags"><span class="tag g">LNG ihracat potansiyeli</span><span class="tag g">Alüminyum üretimi</span><span class="tag g">Tarım arazileri</span></div>
+  </div>
+  <div id="mz3" class="tc">
+    <div class="ig">
+      <div class="ic"><div class="lbl">TR → Mozambik</div><div class="val"><b>~$60M</b></div></div>
+      <div class="ic"><div class="lbl">Mozambik → TR</div><div class="val"><b>~$20M</b></div></div>
+      <div class="ic"><div class="lbl">Büyükelçilik</div><div class="val">Maputo'da mevcut</div></div>
+      <div class="ic"><div class="lbl">TR Ürünleri</div><div class="val">İnşaat malzemeleri, tekstil, makine</div></div>
+    </div>
+    <div class="hb"><div class="ht">Enerji &amp; İnşaat Fırsatı</div><p>Mozambik'teki LNG altyapı yatırımlarına Türk mühendislik ve inşaat firmalarının katılım potansiyeli yüksek. SADC üyeliği üzerinden güney Afrika pazarına erişim avantajı sunuyor.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Doğu Afrika Ticaret &amp; Tanıtım Rehberi &nbsp;|&nbsp; Veriler yaklaşık değerler olup resmi kaynaklarla doğrulanmalıdır</p>
+</footer>
+
+<script>
+  // ── TAB SWITCHER ──
+  function T(btn, id) {
+    const sec = btn.closest('.cs');
+    sec.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
+    sec.querySelectorAll('.tc').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+
+  // ── SCROLL NAV ──
+  function goTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('onclick').includes("'"+id+"'"));
+        });
+      }
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.cs').forEach(s => obs.observe(s));
+
+  // ── BILINGUAL CONTENT ──
+  const i18n = {
+    tr: {
+      heroTag: 'Ticaret & Keşif Rehberi',
+      heroSub: '10 ülke, kıtanın en dinamik ekonomileri ve Türkiye ile büyüyen ticaret köprüsü. Her ülkenin genel profili, ticari potansiyeli ve Türkiye ile ilişkisi.',
+      statCountry: 'Ülke', statPop: 'Nüfus', statExport: 'TR İhracat',
+      scrollHint: 'Kaydır',
+      tab1: 'Genel Bilgi', tab2: 'Ticari Bilgi', tab3: 'Türkiye ile Ticaret',
+      footerText: 'Doğu Afrika Ticaret & Tanıtım Rehberi &nbsp;|&nbsp; Veriler yaklaşık değerler olup resmi kaynaklarla doğrulanmalıdır',
+      countries: {
+        et: { name:'Etiyopya', nav:'🇪🇹 Etiyopya',
+          g: { cells:[['Başkent','Addis Ababa'],['Nüfus','<b>~126 M</b>'],['Yüzölçümü','1.104.300 km²'],['Para Birimi','Birr (ETB)'],['GSYİH','<b>~$164 Mrd</b>'],['Resmi Dil','Amharca'],['Yönetim','Federal Cumhuriyet'],['Afrika Birliği','Merkezi Addis Ababa\'da']], prose:'<p>Afrika\'nın en kalabalık ikinci ülkesi olan Etiyopya, son on yılda %9–10 büyüme oranıyla kıtanın en hızlı büyüyen ekonomilerinden biri. Addis Ababa, Afrika Birliği\'ne ev sahipliği yaparak kıtanın diplomatik başkenti konumunda.</p><p>Önemli bir kahve, tekstil ve çiçek ihracatçısı. Hawassa gibi özel sanayi bölgeleri yabancı yatırımlara açık, genç nüfusuyla büyük iç pazar sunuyor.</p>', tags:['Kara ülkesi','Kahve ihracatçısı','Afrika Birliği merkezi','Tekstil sanayi'] },
+          t: { cells:[['Başlıca İhracat','Kahve, çiçek, khat, altın, deri'],['Başlıca İthalat','Petrol, makine, gıda, tekstil'],['Önemli Sektörler','Tarım, tekstil, inşaat, imalat'],['Liman Erişimi','Cibuti üzerinden transit']], boxTitle:'Yatırım Fırsatları', boxText:'Hawassa Sanayi Parkı gibi özel bölgeler yabancı yatırımlara açık. Tekstil, deri işleme ve tarımda büyük potansiyel. Düşük işgücü maliyeti ve genç nüfus avantaj sağlıyor.', tags:['Tarım potansiyeli','Tekstil merkezi','Genç nüfus'], tagClass:'g' },
+          r: { cells:[['TR → Etiyopya','<b>~$650M</b>'],['Etiyopya → TR','<b>~$80M</b>'],['Büyükelçilik','Addis Ababa\'da mevcut'],['İkili Anlaşma','Yatırım Koruma Anlaşması']], bars:[['Demir-çelik & inşaat malzemeleri','%28',28],['Makine & ekipman','%22',22],['Tekstil & hazır giyim','%18',18],['Kimyasallar & plastik','%15',15]], boxTitle:'Türkiye\'nin Rolü', boxText:'Türk müteahhitler Etiyopya\'da büyük altyapı projeleri yürütüyor. DEİK ve TİM kanalıyla ticaret heyetleri düzenlenmekte. THY Addis Ababa\'ya direkt sefer yapıyor.' }
+        },
+        ke: { name:'Kenya', nav:'🇰🇪 Kenya',
+          g: { cells:[['Başkent','Nairobi'],['Nüfus','<b>~57 M</b>'],['Yüzölçümü','582.650 km²'],['Para Birimi','Kenya Şilini (KES)'],['GSYİH','<b>~$110 Mrd</b>'],['Resmi Dil','İngilizce, Svahili'],['Sahil','536 km (Hint Okyanusu)'],['Özellik','Silicon Savannah']], prose:'<p>Doğu Afrika\'nın en büyük ekonomilerinden Kenya, kıtanın teknoloji merkezi "Silicon Savannah" olarak öne çıkıyor. M-Pesa ile mobil ödeme devrimini başlatan Kenya dijital dönüşümde öncü.</p><p>Mombasa Limanı Uganda, Ruanda, Güney Sudan ve Kongo için transit kapı. Çay ihracatı ve turizm ekonominin temel direkleri.</p>', tags:['Silicon Savannah','Çay ihracatçısı','Turizm merkezi','Fintech öncüsü'] },
+          t: { cells:[['Başlıca İhracat','Çay, kahve, çiçek, sebze'],['Başlıca İthalat','Petrol, makine, demir-çelik'],['Ana Liman','Mombasa'],['Ticaret Bloku','EAC & AfCFTA üyesi']], boxTitle:'Stratejik Avantaj', boxText:'Mombasa Limanı Doğu Afrika\'nın ana deniz kapısı. Kenya üzerinden tüm Doğu Afrika pazarına tek noktadan erişim mümkün. Teknoloji ekosistemi yabancı yatırımcıları çekiyor.', tags:['Bölgesel lojistik merkez','Teknoloji ekosistemi','EAC erişimi'], tagClass:'g' },
+          r: { cells:[['TR → Kenya','<b>~$400M</b>'],['Kenya → TR','<b>~$35M</b>'],['Büyükelçilik','Nairobi\'de mevcut'],['Kenya\'dan TR\'ye','Çay, kahve, çiçek']], bars:[['Makine & ekipman','%30',30],['Demir-çelik ürünleri','%25',25],['Plastik & kauçuk','%15',15]], boxTitle:'Gelişen İlişkiler', boxText:'THY Nairobi direkt seferleriyle ticari bağlantı güçleniyor. Kenya\'da Türk inşaat ve enerji şirketleri faaliyet gösteriyor. Tercihli ticaret anlaşması müzakereleri gündemde.' }
+        },
+        tz: { name:'Tanzanya', nav:'🇹🇿 Tanzanya',
+          g: { cells:[['Başkent','Dodoma / Dar es Salaam'],['Nüfus','<b>~65 M</b>'],['Yüzölçümü','945.087 km²'],['Para Birimi','Tanzanya Şilini (TZS)'],['GSYİH','<b>~$84 Mrd</b>'],['Resmi Dil','Svahili, İngilizce'],['Önemli Ada','Zanzibar'],['Sınır Komşusu','8 ülke']], prose:'<p>Kilimanjaro, Serengeti ve egzotik Zanzibar adası ile dünyanın önde gelen turizm destinasyonlarından biri. Altın, doğal gaz ve elmas rezervleri, 8 ülkeyle sınır komşuluğu Tanzanya\'yı bölgesel ticaret için kritik konuma taşıyor.</p>', tags:['Altın ihracatçısı','Zanzibar turizmi','Doğal gaz rezervleri','EAC üyesi'] },
+          t: { cells:[['Başlıca İhracat','Altın, tütün, kahve, çay, elmas'],['Başlıca İthalat','Makine, petrol, araç, kimya'],['Ana Liman','Dar es Salaam'],['Doğal Gaz','57 trilyon fit küp rezerv']], boxTitle:'Altyapı Yatırımları', boxText:'LNG tesisi ve demiryolu projeleri devam ediyor. Turizm ve tarım sanayii yabancı yatırımlara açık. Zanzibar\'da özel ekonomik bölge oluşturuluyor.', tags:['LNG potansiyeli','Maden sektörü','Zanzibar turizmi'], tagClass:'g' },
+          r: { cells:[['TR → Tanzanya','<b>~$300M</b>'],['Tanzanya → TR','<b>~$25M</b>'],['Büyükelçilik','Dar es Salaam\'da mevcut'],['TR Ürünleri','İnşaat, tekstil, makine']], bars:[], boxTitle:'Fırsatlar', boxText:'Zanzibar\'daki Türk otel yatırımları artmakta. TİKA projelerle kalkınma işbirliği güçleniyor. İnşaat sektöründe Türk müteahhitlerin payı genişliyor.' }
+        },
+        ug: { name:'Uganda', nav:'🇺🇬 Uganda',
+          g: { cells:[['Başkent','Kampala'],['Nüfus','<b>~48 M</b>'],['Yüzölçümü','241.550 km²'],['Para Birimi','Uganda Şilini (UGX)'],['GSYİH','<b>~$49 Mrd</b>'],['Resmi Dil','İngilizce, Svahili'],['Göl','Victoria Gölü kıyısı'],['Petrol','6 milyar varil rezerv']], prose:'<p>"Afrika\'nın İncisi" lakaplı Uganda, Victoria Gölü kıyısı ve goril safariyle öne çıkıyor. Son yıllarda keşfedilen petrol rezervleri ve EACOP boru hattı projesiyle ekonomik dönüşüm hızlanıyor.</p>', tags:['Petrol keşfi','EAC üyesi','Tarım ekonomisi','Victoria Gölü'] },
+          t: { cells:[['Başlıca İhracat','Kahve, çay, balık, çiçek, tütün'],['Başlıca İthalat','Petrol ürünleri, makine, tahıl'],['EACOP','Uganda-Tanzanya boru hattı'],['Tarım','GSYİH\'nin %24\'ü']], boxTitle:'Petrol & Altyapı', boxText:'Uganda-Tanzanya Petrol Boru Hattı devreye girdikçe Uganda önemli bir petrol ihracatçısına dönüşecek. Altyapı inşaatında büyük yatırım fırsatları mevcut.', tags:[], tagClass:'' },
+          r: { cells:[['TR → Uganda','<b>~$120M</b>'],['Uganda → TR','<b>~$15M</b>'],['Büyükelçilik','Kampala\'da mevcut'],['TR Ürünleri','Makine, tekstil, inşaat malz.']], bars:[], boxTitle:'Türkiye – Uganda', boxText:'Türk firmalar petrol altyapı projelerine ilgi gösteriyor. Tarımsal işleme ve gıda sektörü ortak yatırım alanı olarak öne çıkıyor.' }
+        },
+        rw: { name:'Ruanda', nav:'🇷🇼 Ruanda',
+          g: { cells:[['Başkent','Kigali'],['Nüfus','<b>~14 M</b>'],['Yüzölçümü','26.338 km²'],['Para Birimi','Ruanda Frangı (RWF)'],['GSYİH','<b>~$14 Mrd</b>'],['Resmi Dil','Kinyarwanda, İng., Fr., Sv.'],['İş Ortamı','Afrika\'da 2. (Dünya Bankası)'],['Lakap','Afrika\'nın Singapuru']], prose:'<p>1994 soykırımının yıkımından olağanüstü bir dönüşüm yaratan Ruanda, Dünya Bankası iş yapma kolaylığı endeksinde Afrika\'da ikinci sırada. Kigali kıtanın en temiz ve güvenli şehirleri arasında.</p>', tags:['Afrika Singapuru','Teknoloji odağı','Gorilla turizmi','Yüksek yönetim kalitesi'] },
+          t: { cells:[['Başlıca İhracat','Altın, kalay, voltan, kahve, çay'],['Başlıca İthalat','Petrol ürünleri, makine, çimento'],['Vizyon','Vision 2050 – Orta Gelir'],['Drone Teslimat','Afrika\'da ilk']], boxTitle:'Kigali İnovasyon Şehri', boxText:'Teknoloji girişimlerine merkez olmayı hedefleyen Kigali\'de yatırım ortamı kıtanın en rekabetçisi. Düşük korupsiyon ve şeffaf mevzuatla öne çıkıyor.', tags:['İnovasyon merkezi','Şeffaf mevzuat','Düşük korupsiyon'], tagClass:'g' },
+          r: { cells:[['TR → Ruanda','<b>~$45M</b>'],['Ruanda → TR','<b>~$8M</b>'],['Büyükelçilik','Kigali\'de mevcut'],['TR Ürünleri','İnşaat, tekstil, plastik']], bars:[], boxTitle:'Potansiyel', boxText:'Yüksek yönetim standartları Türk yatırımcılar için güvenli ortam sunuyor. İnşaat ve teknoloji alanlarında işbirliği potansiyeli yüksek. TİKA kalkınma desteği devam ediyor.' }
+        },
+        so: { name:'Somali', nav:'🇸🇴 Somali',
+          g: { cells:[['Başkent','Mogadişu'],['Nüfus','<b>~18 M</b>'],['Yüzölçümü','637.657 km²'],['Para Birimi','Somali Şilini (SOS)'],['GSYİH','<b>~$8 Mrd</b>'],['Resmi Dil','Somali, Arapça'],['Kıyı','3.025 km (Afrika\'nın en uzunu)'],['Diaspora Havalesi','GSYİH\'nin ~%23\'ü']], prose:'<p>Afrika\'nın en uzun sahil şeridine sahip Somali, iç çatışmalardan sonra istikrar yolunda adımlar atıyor. Türkiye bu süreçte Somali\'nin en yakın ortaklarından biri konumunda.</p>', tags:['En uzun Afrika sahili','Yeniden yapılanma','Hayvancılık'] },
+          t: { cells:[['Başlıca İhracat','Canlı hayvan, susam, kömür'],['Başlıca İthalat','Şeker, gıda, makine, tekstil'],['Potansiyel','Balıkçılık, petrol, altyapı'],['Reform Süreci','IMF & Dünya Bankası destekli']], boxTitle:'Yeniden İnşa Süreci', boxText:'Mogadişu limanı modernizasyonuyla ticaret potansiyeli artıyor. Balıkçılık ve hayvancılık alanlarında büyük yapılanma fırsatları mevcut.', tags:[], tagClass:'' },
+          r: { cells:[['TR → Somali','<b>~$200M</b>'],['TURKSOM Üssü','Askeri eğitim merkezi'],['Büyükelçilik','Mogadişu\'da mevcut'],['TİKA Projeleri','Yüzlerce proje tamamlandı']], bars:[], boxTitle:'Türkiye\'nin Özel Rolü', boxText:'Türkiye Somali ile en kapsamlı ikili ilişkiye sahip ülkelerden biri. Hastane, okul, altyapı ve askeri eğitim alanlarında güçlü varlık. THY Mogadişu\'ya direkt uçuş yapıyor.' }
+        },
+        dj: { name:'Cibuti', nav:'🇩🇯 Cibuti',
+          g: { cells:[['Başkent','Cibuti Şehri'],['Nüfus','<b>~1.1 M</b>'],['Yüzölçümü','23.200 km²'],['Para Birimi','Cibuti Frangı (DJF)'],['GSYİH','<b>~$4 Mrd</b>'],['Resmi Dil','Fransızca, Arapça'],['Konum','Bab el-Mandeb Boğazı'],['Askeri Üsler','ABD, Fransa, Çin, Japonya']], prose:'<p>Bab el-Mandeb Boğazı\'nın kapısında konumlanan Cibuti, küçük ama jeopolitik önemi çok büyük bir ülke. Etiyopya\'nın kara ülkesi olması nedeniyle Cibuti limanı Etiyopya\'nın ana deniz kapısı.</p>', tags:['Bab el-Mandeb','Transit lojistik','Çok uluslu askeri varlık'] },
+          t: { cells:[['Başlıca Gelir','Liman hizmetleri, üs kiraları'],['Ana Liman','Doraleh Konteyner Limanı'],['Etiyopya Trafiği','Liman gelirinin ~%70\'i'],['Serbest Bölge','DIFTZ – Çin destekli']], boxTitle:'Lojistik Merkez', boxText:'Orta Doğu-Afrika ticaretinde kilit transit nokta. Yıllık 30+ milyon ton yük kapasitesi. Türk firmalar için Doğu Afrika\'ya açılan kapı.', tags:[], tagClass:'' },
+          r: { cells:[['TR → Cibuti','<b>~$30M</b>'],['Türk Firmalar','Liman ve lojistik sektörü'],['Büyükelçilik','Cibuti Şehri\'nde mevcut'],['Potansiyel','Lojistik, inşaat, hizmetler']], bars:[], boxTitle:'Stratejik Önemi', boxText:'Türk firmalar için hem pazar hem Doğu Afrika transit kapısı. Liman altyapısı ve serbest bölgede yatırım fırsatları mevcut. THY\'nin güçlü varlığı ticaret ilişkilerini destekliyor.' }
+        },
+        er: { name:'Eritre', nav:'🇪🇷 Eritre',
+          g: { cells:[['Başkent','Asmara'],['Nüfus','<b>~3.5 M</b>'],['Yüzölçümü','117.600 km²'],['Para Birimi','Nakfa (ERN)'],['GSYİH','<b>~$2 Mrd</b>'],['Resmi Dil','Tigrinya, Arapça, İngilizce'],['Kıyı','2.234 km (Kızıldeniz)'],['UNESCO Mirası','Asmara – Art Deco şehri']], prose:'<p>1993\'te bağımsızlığını kazanan Eritre, Kızıldeniz kıyısında stratejik konumuyla öne çıkıyor. Başkent Asmara\'nın İtalyan döneminden kalan Art Deco mimarisi UNESCO listesinde. Etiyopya ile barış süreci diplomatik yelpazeyi genişletti.</p>', tags:['Kızıldeniz kıyısı','Art Deco mirası','Maden potansiyeli'] },
+          t: { cells:[['Başlıca İhracat','Altın, çinko, bakır, deniz ürünleri'],['Başlıca İthalat','Gıda, tüketim malları, makine'],['Engeller','Siyasi izolasyon, altyapı eksikliği'],['Potansiyel','Maden, turizm, balıkçılık']], boxTitle:'Uzun Vadeli Potansiyel', boxText:'Etiyopya ile barış ve olası ekonomik açılım Eritre\'yi yeniden Kızıldeniz ticaretinin odağına taşıyabilir. Keşfedilmemiş maden rezervleri büyük fırsat barındırıyor.', tags:[], tagClass:'' },
+          r: { cells:[['TR → Eritre','<b>~$10M</b>'],['İlişki Düzeyi','Sınırlı, gelişme aşamasında'],['Büyükelçilik','Asmara\'da mevcut'],['Potansiyel','Açılım sonrası artış beklentisi']], bars:[], boxTitle:'Gelecek Perspektifi', boxText:'Eritre\'nin uluslararası arenaya dönüşüyle Türkiye ilişkileri derinleşebilir. İnşaat ve altyapı projeleri öncelikli alan. TİKA ile kalkınma işbirliği başlatılabilir.' }
+        },
+        mg: { name:'Madagaskar', nav:'🇲🇬 Madagaskar',
+          g: { cells:[['Başkent','Antananarivo'],['Nüfus','<b>~29 M</b>'],['Yüzölçümü','587.041 km²'],['Para Birimi','Ariary (MGA)'],['GSYİH','<b>~$14 Mrd</b>'],['Resmi Dil','Malagasy, Fransızca'],['Konum','Dünyanın 4. büyük adası'],['Biyoçeşitlilik','Türlerin %90\'ı endemik']], prose:'<p>Eşsiz biyoçeşitliliğiyle dünyanın en önemli ekoturizm destinasyonlarından biri. Vanilya dünya üretiminin büyük bölümünü karşılıyor. Nikel, kobalt ve safir rezervleri ülkeyi kritik mineral tedarikçisi yapıyor.</p>', tags:['Vanilya merkezi','Ekoturizm','Endemik fauna','Kobalt & nikel'] },
+          t: { cells:[['Başlıca İhracat','Vanilya, karides, nikel, grafit'],['Başlıca İthalat','Petrol ürünleri, makine, tahıl'],['Vanilya Payı','Dünya üretiminin ~%80\'i'],['Tekstil','AGOA kapsamında ABD\'ye ihracat']], boxTitle:'Kritik Mineraller', boxText:'Elektrikli araç sektörünün kilit hammaddesi kobalt ve nikel rezervleri Madagaskar\'ı küresel tedarik zincirinde önemli hale getiriyor.', tags:['Kritik mineral','Tekstil ihracatı','Ekoturizm geliri'], tagClass:'g' },
+          r: { cells:[['TR → Madagaskar','<b>~$25M</b>'],['Madagaskar → TR','<b>~$12M</b>'],['TR Ürünleri','Makine, tekstil, inşaat malz.'],['Potansiyel','Vanilya alımı, tekstil ortaklığı']], bars:[], boxTitle:'Gelişme Alanları', boxText:'İki ülke arasındaki ticaret henüz potansiyelinin altında. Vanilya alımları ve tekstil sektöründe ortaklık fırsatları mevcut. Afrika-Türkiye Zirvesi kanalıyla ilişkiler geliştirilmekte.' }
+        },
+        mz: { name:'Mozambik', nav:'🇲🇿 Mozambik',
+          g: { cells:[['Başkent','Maputo'],['Nüfus','<b>~33 M</b>'],['Yüzölçümü','801.590 km²'],['Para Birimi','Metical (MZN)'],['GSYİH','<b>~$18 Mrd</b>'],['Resmi Dil','Portekizce'],['Kıyı','2.470 km (Hint Okyanusu)'],['Doğal Gaz','~180 trilyon fit küp rezerv']], prose:'<p>Hint Okyanusu kıyısında uzanan Mozambik, dünyanın en büyük doğal gaz keşiflerinden birine ev sahipliği yapıyor. Rovuma Havzası rezervleri ülkeyi kıtanın enerji merkezine dönüştürecek. SADC bağlantısıyla güney Afrika pazarına erişim sunuyor.</p>', tags:['Doğal gaz devi','Hint Okyanusu kıyısı','SADC üyesi','LNG projeleri'] },
+          t: { cells:[['Başlıca İhracat','Alüminyum, kömür, doğal gaz, tütün'],['Başlıca İthalat','Makine, araç, yakıt, gıda'],['LNG Rezervi','~180 trilyon fit küp'],['Alüminyum','Mozal tesisi – Afrika\'nın büyükleri']], boxTitle:'Enerji Dönüşümü', boxText:'TotalEnergies, ENI ve Exxon Mobil liderliğindeki LNG projeleri hayata geçtikçe Mozambik Afrika\'nın en büyük doğal gaz ihracatçılarından biri olacak.', tags:['LNG ihracat potansiyeli','Alüminyum üretimi','Tarım arazileri'], tagClass:'g' },
+          r: { cells:[['TR → Mozambik','<b>~$60M</b>'],['Mozambik → TR','<b>~$20M</b>'],['Büyükelçilik','Maputo\'da mevcut'],['TR Ürünleri','İnşaat malzemeleri, tekstil, makine']], bars:[], boxTitle:'Enerji & İnşaat Fırsatı', boxText:'Mozambik\'teki LNG altyapı yatırımlarına Türk mühendislik ve inşaat firmalarının katılım potansiyeli yüksek. SADC üyeliği üzerinden güney Afrika pazarına erişim avantajı sunuyor.' }
+        }
+      }
+    },
+    en: {
+      heroTag: 'Trade & Discovery Guide',
+      heroSub: '10 countries, the continent\'s most dynamic economies and a growing trade bridge with Turkey. General profiles, commercial potential and bilateral trade relations for each country.',
+      statCountry: 'Countries', statPop: 'Population', statExport: 'TR Exports',
+      scrollHint: 'Scroll',
+      tab1: 'Overview', tab2: 'Trade Info', tab3: 'Trade with Turkey',
+      footerText: 'East Africa Trade & Discovery Guide &nbsp;|&nbsp; Data are approximate and should be verified against official sources',
+      countries: {
+        et: { name:'Ethiopia', nav:'🇪🇹 Ethiopia',
+          g: { cells:[['Capital','Addis Ababa'],['Population','<b>~126 M</b>'],['Area','1,104,300 km²'],['Currency','Birr (ETB)'],['GDP','<b>~$164 Bn</b>'],['Official Language','Amharic'],['Government','Federal Republic'],['African Union','Headquarters in Addis Ababa']], prose:'<p>Africa\'s second most populous country, Ethiopia has been one of the continent\'s fastest-growing economies, averaging 9–10% growth over the last decade. Addis Ababa hosts the African Union, making it the continent\'s diplomatic capital.</p><p>A major exporter of coffee, textiles and cut flowers. Special industrial zones like Hawassa are open to foreign investment, and the young population offers a large domestic market.</p>', tags:['Landlocked','Coffee exporter','African Union HQ','Textile industry'] },
+          t: { cells:[['Main Exports','Coffee, flowers, khat, gold, leather'],['Main Imports','Oil, machinery, food, textiles'],['Key Sectors','Agriculture, textiles, construction, manufacturing'],['Port Access','Via Djibouti (transit)']], boxTitle:'Investment Opportunities', boxText:'Special industrial zones like Hawassa Industrial Park are open to foreign investors. Big potential in textiles, leather processing and agriculture. Low labour costs and a young workforce are key advantages.', tags:['Agricultural potential','Textile hub','Young workforce'], tagClass:'g' },
+          r: { cells:[['TR → Ethiopia','<b>~$650M</b>'],['Ethiopia → TR','<b>~$80M</b>'],['Embassy','Present in Addis Ababa'],['Bilateral Agreement','Investment Protection Agreement']], bars:[['Iron & steel / construction materials','28%',28],['Machinery & equipment','22%',22],['Textiles & ready-to-wear','18%',18],['Chemicals & plastics','15%',15]], boxTitle:'Turkey\'s Role', boxText:'Turkish contractors run major infrastructure projects in Ethiopia. Trade delegations are organised through DEİK and TİM. Turkish Airlines operates direct flights to Addis Ababa.' }
+        },
+        ke: { name:'Kenya', nav:'🇰🇪 Kenya',
+          g: { cells:[['Capital','Nairobi'],['Population','<b>~57 M</b>'],['Area','582,650 km²'],['Currency','Kenyan Shilling (KES)'],['GDP','<b>~$110 Bn</b>'],['Official Language','English, Swahili'],['Coastline','536 km (Indian Ocean)'],['Nickname','Silicon Savannah']], prose:'<p>One of East Africa\'s largest economies, Kenya stands out as the continent\'s technology hub — "Silicon Savannah". Kenya pioneered mobile payment with M-Pesa and leads the region\'s digital transformation.</p><p>Mombasa Port serves as a transit gateway for Uganda, Rwanda, South Sudan and DRC. Tea exports and tourism are pillars of the economy.</p>', tags:['Silicon Savannah','Tea exporter','Tourism hub','Fintech pioneer'] },
+          t: { cells:[['Main Exports','Tea, coffee, flowers, vegetables'],['Main Imports','Oil, machinery, iron & steel'],['Main Port','Mombasa'],['Trade Bloc','EAC & AfCFTA member']], boxTitle:'Strategic Advantage', boxText:'Mombasa Port is East Africa\'s main sea gateway. A single entry point gives access to the entire East African market. The technology ecosystem attracts foreign investors.', tags:['Regional logistics hub','Tech ecosystem','EAC access'], tagClass:'g' },
+          r: { cells:[['TR → Kenya','<b>~$400M</b>'],['Kenya → TR','<b>~$35M</b>'],['Embassy','Present in Nairobi'],['Kenya to TR','Tea, coffee, flowers']], bars:[['Machinery & equipment','30%',30],['Iron & steel products','25%',25],['Plastics & rubber','15%',15]], boxTitle:'Growing Relations', boxText:'THY direct flights to Nairobi strengthen commercial ties. Turkish construction and energy companies operate in Kenya. Preferential trade agreement negotiations are on the agenda.' }
+        },
+        tz: { name:'Tanzania', nav:'🇹🇿 Tanzania',
+          g: { cells:[['Capital','Dodoma (official) / Dar es Salaam'],['Population','<b>~65 M</b>'],['Area','945,087 km²'],['Currency','Tanzanian Shilling (TZS)'],['GDP','<b>~$84 Bn</b>'],['Official Language','Swahili, English'],['Key Island','Zanzibar'],['Land Borders','8 countries']], prose:'<p>Home to Kilimanjaro, the Serengeti and the exotic island of Zanzibar, Tanzania is one of the world\'s leading tourism destinations. Gold, natural gas and diamond reserves, along with borders shared with 8 countries, make it a critical trade hub.</p>', tags:['Gold exporter','Zanzibar tourism','Natural gas reserves','EAC member'] },
+          t: { cells:[['Main Exports','Gold, tobacco, coffee, tea, diamonds'],['Main Imports','Machinery, oil, vehicles, chemicals'],['Main Port','Dar es Salaam'],['Natural Gas','57 trillion cubic feet']], boxTitle:'Infrastructure Investments', boxText:'LNG plant and railway projects are underway. Tourism and agro-processing are open to foreign investment. A special economic zone is being created in Zanzibar.', tags:['LNG potential','Mining sector','Zanzibar tourism'], tagClass:'g' },
+          r: { cells:[['TR → Tanzania','<b>~$300M</b>'],['Tanzania → TR','<b>~$25M</b>'],['Embassy','Present in Dar es Salaam'],['TR Products','Construction, textiles, machinery']], bars:[], boxTitle:'Opportunities', boxText:'Turkish hotel investments in Zanzibar are growing. Development cooperation strengthened through TİKA projects. Turkish contractors expanding their share in the construction sector.' }
+        },
+        ug: { name:'Uganda', nav:'🇺🇬 Uganda',
+          g: { cells:[['Capital','Kampala'],['Population','<b>~48 M</b>'],['Area','241,550 km²'],['Currency','Ugandan Shilling (UGX)'],['GDP','<b>~$49 Bn</b>'],['Official Language','English, Swahili'],['Lake','Shore of Lake Victoria'],['Oil','6 billion barrel reserve']], prose:'<p>Nicknamed "The Pearl of Africa", Uganda is known for Lake Victoria\'s shores and gorilla safaris. Recently discovered oil reserves and the EACOP pipeline project are accelerating economic transformation.</p>', tags:['Oil discovery','EAC member','Agricultural economy','Lake Victoria'] },
+          t: { cells:[['Main Exports','Coffee, tea, fish, flowers, tobacco'],['Main Imports','Oil products, machinery, cereals'],['EACOP','Uganda–Tanzania pipeline'],['Agriculture','24% of GDP']], boxTitle:'Oil & Infrastructure', boxText:'As the Uganda–Tanzania East African Crude Oil Pipeline comes online, Uganda will become a significant oil exporter. Major investment opportunities exist in infrastructure construction.', tags:[], tagClass:'' },
+          r: { cells:[['TR → Uganda','<b>~$120M</b>'],['Uganda → TR','<b>~$15M</b>'],['Embassy','Present in Kampala'],['TR Products','Machinery, textiles, construction materials']], bars:[], boxTitle:'Turkey – Uganda', boxText:'Turkish firms are showing interest in oil infrastructure projects. Agro-processing and the food sector are emerging as joint investment areas.' }
+        },
+        rw: { name:'Rwanda', nav:'🇷🇼 Rwanda',
+          g: { cells:[['Capital','Kigali'],['Population','<b>~14 M</b>'],['Area','26,338 km²'],['Currency','Rwandan Franc (RWF)'],['GDP','<b>~$14 Bn</b>'],['Official Language','Kinyarwanda, Eng., Fr., Sw.'],['Business Climate','2nd in Africa (World Bank)'],['Nickname','Singapore of Africa']], prose:'<p>Having made a remarkable recovery from the devastation of the 1994 genocide, Rwanda ranks second in Africa on the World Bank\'s Ease of Doing Business index. Kigali is among the continent\'s cleanest and safest cities.</p>', tags:['Singapore of Africa','Technology focus','Gorilla tourism','High governance quality'] },
+          t: { cells:[['Main Exports','Gold, tin, coltan, coffee, tea'],['Main Imports','Oil products, machinery, cement'],['Vision','Vision 2050 – Middle Income'],['Drone Delivery','First in Africa']], boxTitle:'Kigali Innovation City', boxText:'Kigali\'s investment environment is the most competitive on the continent, targeting technology start-ups. Low corruption and transparent regulations are major draws.', tags:['Innovation hub','Transparent regulations','Low corruption'], tagClass:'g' },
+          r: { cells:[['TR → Rwanda','<b>~$45M</b>'],['Rwanda → TR','<b>~$8M</b>'],['Embassy','Present in Kigali'],['TR Products','Construction, textiles, plastics']], bars:[], boxTitle:'Potential', boxText:'High governance standards offer a safe environment for Turkish investors. Strong cooperation potential in construction and technology. TİKA development support is ongoing.' }
+        },
+        so: { name:'Somalia', nav:'🇸🇴 Somalia',
+          g: { cells:[['Capital','Mogadishu'],['Population','<b>~18 M</b>'],['Area','637,657 km²'],['Currency','Somali Shilling (SOS)'],['GDP','<b>~$8 Bn</b>'],['Official Language','Somali, Arabic'],['Coastline','3,025 km (longest in Africa)'],['Diaspora Remittances','~23% of GDP']], prose:'<p>Somalia, which has Africa\'s longest coastline, is taking steps toward stability after years of internal conflict. Turkey has become one of Somalia\'s closest partners throughout this process.</p>', tags:['Longest African coastline','Reconstruction','Livestock'] },
+          t: { cells:[['Main Exports','Livestock, sesame, charcoal'],['Main Imports','Sugar, food, machinery, textiles'],['Potential','Fisheries, oil, infrastructure'],['Reform Process','IMF & World Bank supported']], boxTitle:'Reconstruction Process', boxText:'Trade potential is growing as Mogadishu port is modernised. Major development opportunities exist in fisheries and livestock sectors.', tags:[], tagClass:'' },
+          r: { cells:[['TR → Somalia','<b>~$200M</b>'],['TURKSOM Base','Military training centre'],['Embassy','Present in Mogadishu'],['TİKA Projects','Hundreds completed']], bars:[], boxTitle:'Turkey\'s Special Role', boxText:'Turkey is one of the few countries with such a comprehensive bilateral relationship with Somalia. Strong presence in hospitals, schools, infrastructure and military training. Turkish Airlines is one of the very few carriers with direct flights to Mogadishu.' }
+        },
+        dj: { name:'Djibouti', nav:'🇩🇯 Djibouti',
+          g: { cells:[['Capital','Djibouti City'],['Population','<b>~1.1 M</b>'],['Area','23,200 km²'],['Currency','Djiboutian Franc (DJF)'],['GDP','<b>~$4 Bn</b>'],['Official Language','French, Arabic'],['Location','Bab el-Mandeb Strait'],['Military Bases','USA, France, China, Japan']], prose:'<p>Located at the gateway to the Bab el-Mandeb Strait, Djibouti is a small country of enormous geopolitical importance. Because Ethiopia is landlocked, Djibouti\'s port serves as Ethiopia\'s main maritime gateway.</p>', tags:['Bab el-Mandeb','Transit logistics','Multi-nation military presence'] },
+          t: { cells:[['Main Revenue','Port services, base rents'],['Main Port','Doraleh Container Terminal'],['Ethiopia Traffic','~70% of port revenues'],['Free Zone','DIFTZ – China-backed']], boxTitle:'Logistics Hub', boxText:'A key transit point in Middle East–Africa trade. Annual capacity of 30+ million tonnes. A gateway for Turkish firms to East Africa.', tags:[], tagClass:'' },
+          r: { cells:[['TR → Djibouti','<b>~$30M</b>'],['Turkish Firms','Port & logistics sector'],['Embassy','Present in Djibouti City'],['Potential','Logistics, construction, services']], bars:[], boxTitle:'Strategic Importance', boxText:'For Turkish firms, Djibouti is both a market and a transit gateway to East Africa. Investment opportunities exist in port infrastructure and the free zone. THY\'s strong regional presence supports trade relations.' }
+        },
+        er: { name:'Eritrea', nav:'🇪🇷 Eritrea',
+          g: { cells:[['Capital','Asmara'],['Population','<b>~3.5 M</b>'],['Area','117,600 km²'],['Currency','Nakfa (ERN)'],['GDP','<b>~$2 Bn</b>'],['Official Language','Tigrinya, Arabic, English'],['Coastline','2,234 km (Red Sea)'],['UNESCO Heritage','Asmara – Art Deco city']], prose:'<p>Independent since 1993, Eritrea stands out for its strategic position on the Red Sea coast. The Art Deco architecture of its capital Asmara, a legacy of the Italian colonial era, is on the UNESCO list. The peace process with Ethiopia has widened its diplomatic landscape.</p>', tags:['Red Sea coast','Art Deco heritage','Mining potential'] },
+          t: { cells:[['Main Exports','Gold, zinc, copper, seafood'],['Main Imports','Food, consumer goods, machinery'],['Barriers','Political isolation, infrastructure gaps'],['Potential','Mining, tourism, fisheries']], boxTitle:'Long-term Potential', boxText:'Peace with Ethiopia and a possible economic opening could bring Eritrea back to the centre of Red Sea trade. Unexplored mineral reserves and untouched coastal tourism represent major opportunities.', tags:[], tagClass:'' },
+          r: { cells:[['TR → Eritrea','<b>~$10M</b>'],['Relationship Level','Limited, developing'],['Embassy','Present in Asmara'],['Potential','Expected to grow after opening']], bars:[], boxTitle:'Future Outlook', boxText:'As Eritrea returns to the international arena, Turkey\'s ties can deepen. Construction and infrastructure projects are the priority area. Development cooperation with TİKA could be initiated.' }
+        },
+        mg: { name:'Madagascar', nav:'🇲🇬 Madagascar',
+          g: { cells:[['Capital','Antananarivo'],['Population','<b>~29 M</b>'],['Area','587,041 km²'],['Currency','Ariary (MGA)'],['GDP','<b>~$14 Bn</b>'],['Official Language','Malagasy, French'],['Position','4th largest island in the world'],['Biodiversity','90% of species are endemic']], prose:'<p>One of the world\'s most important ecotourism destinations, with unparalleled biodiversity. Madagascar supplies the majority of the world\'s vanilla. Nickel, cobalt and sapphire reserves make it a critical mineral supplier.</p>', tags:['Vanilla capital','Ecotourism','Endemic fauna','Cobalt & nickel'] },
+          t: { cells:[['Main Exports','Vanilla, shrimp, nickel, graphite'],['Main Imports','Oil products, machinery, cereals'],['Vanilla Share','~80% of world production'],['Textiles','Exported to USA under AGOA']], boxTitle:'Critical Minerals', boxText:'Cobalt and nickel reserves — key raw materials for the electric vehicle sector — are making Madagascar increasingly important in the global supply chain.', tags:['Critical minerals','Textile exports','Ecotourism revenue'], tagClass:'g' },
+          r: { cells:[['TR → Madagascar','<b>~$25M</b>'],['Madagascar → TR','<b>~$12M</b>'],['TR Products','Machinery, textiles, construction materials'],['Potential','Vanilla procurement, textile partnerships']], bars:[], boxTitle:'Development Areas', boxText:'Trade between the two countries remains below its potential. Opportunities exist in vanilla procurement and textile sector partnerships. Relations are being developed through the Africa–Turkey Summit.' }
+        },
+        mz: { name:'Mozambique', nav:'🇲🇿 Mozambique',
+          g: { cells:[['Capital','Maputo'],['Population','<b>~33 M</b>'],['Area','801,590 km²'],['Currency','Metical (MZN)'],['GDP','<b>~$18 Bn</b>'],['Official Language','Portuguese'],['Coastline','2,470 km (Indian Ocean)'],['Natural Gas','~180 trillion cubic feet reserve']], prose:'<p>Stretching along the Indian Ocean coast, Mozambique hosts one of the world\'s largest natural gas discoveries. The Rovuma Basin reserves will transform it into one of the continent\'s energy hubs. SADC membership offers access to the southern African market.</p>', tags:['Natural gas giant','Indian Ocean coast','SADC member','LNG projects'] },
+          t: { cells:[['Main Exports','Aluminium, coal, natural gas, tobacco'],['Main Imports','Machinery, vehicles, fuel, food'],['LNG Reserve','~180 trillion cubic feet'],['Aluminium','Mozal plant – one of Africa\'s largest']], boxTitle:'Energy Transition', boxText:'As LNG projects led by TotalEnergies, ENI and Exxon Mobil come online, Mozambique will become one of Africa\'s largest natural gas exporters.', tags:['LNG export potential','Aluminium production','Agricultural land'], tagClass:'g' },
+          r: { cells:[['TR → Mozambique','<b>~$60M</b>'],['Mozambique → TR','<b>~$20M</b>'],['Embassy','Present in Maputo'],['TR Products','Construction materials, textiles, machinery']], bars:[], boxTitle:'Energy & Construction Opportunity', boxText:'Turkish engineering and construction firms have significant potential to participate in LNG infrastructure investments in Mozambique. SADC membership provides access to the southern African market.' }
+        }
+      }
+    }
+  };
+
+  let currentLang = 'tr';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+    const L = i18n[lang];
+
+    // Hero
+    document.querySelector('.hero-tag').textContent = L.heroTag;
+    document.querySelector('.hero-sub').textContent = L.heroSub;
+    const stats = document.querySelectorAll('.hero-stat span');
+    stats[0].textContent = L.statCountry;
+    stats[1].textContent = L.statPop;
+    stats[2].textContent = L.statExport;
+    document.querySelector('.scroll-hint').lastChild.textContent = L.scrollHint;
+
+    // Footer
+    document.querySelector('footer p').innerHTML = L.footerText;
+
+    // Nav buttons
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const ckeys = Object.keys(L.countries);
+    navBtns.forEach((btn, i) => { btn.textContent = L.countries[ckeys[i]].nav; });
+
+    // Country sections
+    ckeys.forEach(key => {
+      const sec = document.getElementById(key);
+      if (!sec) return;
+      const c = L.countries[key];
+
+      // Tab buttons
+      const tbs = sec.querySelectorAll('.tb');
+      tbs[0].textContent = L.tab1;
+      tbs[1].textContent = L.tab2;
+      tbs[2].textContent = L.tab3;
+
+      // Tab 1 – overview
+      const t1 = sec.querySelector('[id$="1"]');
+      if (t1 && c.g) {
+        const cells = t1.querySelectorAll('.ic');
+        c.g.cells.forEach(([lbl, val], i) => {
+          if (cells[i]) {
+            cells[i].querySelector('.lbl').textContent = lbl;
+            cells[i].querySelector('.val').innerHTML = val;
+          }
+        });
+        const prose = t1.querySelector('.prose');
+        if (prose) prose.innerHTML = c.g.prose;
+        const tagEls = t1.querySelectorAll('.tag');
+        c.g.tags.forEach((txt, i) => { if (tagEls[i]) tagEls[i].textContent = txt; });
+      }
+
+      // Tab 2 – trade info
+      const t2 = sec.querySelector('[id$="2"]');
+      if (t2 && c.t) {
+        const cells = t2.querySelectorAll('.ic');
+        c.t.cells.forEach(([lbl, val], i) => {
+          if (cells[i]) {
+            cells[i].querySelector('.lbl').textContent = lbl;
+            cells[i].querySelector('.val').innerHTML = val;
+          }
+        });
+        const ht = t2.querySelector('.ht');
+        if (ht) ht.textContent = c.t.boxTitle;
+        const hp = t2.querySelector('.hb p');
+        if (hp) hp.textContent = c.t.boxText;
+        const tagEls = t2.querySelectorAll('.tag');
+        c.t.tags.forEach((txt, i) => { if (tagEls[i]) tagEls[i].textContent = txt; });
+      }
+
+      // Tab 3 – Turkey trade
+      const t3 = sec.querySelector('[id$="3"]');
+      if (t3 && c.r) {
+        const cells = t3.querySelectorAll('.ic');
+        c.r.cells.forEach(([lbl, val], i) => {
+          if (cells[i]) {
+            cells[i].querySelector('.lbl').textContent = lbl;
+            cells[i].querySelector('.val').innerHTML = val;
+          }
+        });
+        if (c.r.bars && c.r.bars.length) {
+          const barRows = t3.querySelectorAll('.bar-row');
+          c.r.bars.forEach(([lbl, pct, w], i) => {
+            if (barRows[i]) {
+              const bl = barRows[i].querySelector('.bar-lbl');
+              bl.querySelector('span').textContent = lbl;
+              bl.querySelector('b').textContent = pct;
+              barRows[i].querySelector('.bar-fill').style.width = w + '%';
+            }
+          });
+        }
+        const ht = t3.querySelector('.ht');
+        if (ht) ht.textContent = c.r.boxTitle;
+        const hp = t3.querySelector('.hb p');
+        if (hp) hp.textContent = c.r.boxText;
+      }
+    });
+
+    try { localStorage.setItem('ea-lang', lang); } catch(e) {}
+  }
+
+  // Restore saved language
+  try {
+    const saved = localStorage.getItem('ea-lang');
+    if (saved && saved !== 'tr') setLang(saved);
+  } catch(e) {}
+</script>
+</body>
+</html>
